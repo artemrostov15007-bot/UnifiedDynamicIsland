@@ -5,7 +5,7 @@ namespace DynamicIsland;
 
 public partial class App : Application
 {
-    private Mutex? _mutex;
+    private Mutex? _mutex;`r`n    private BuadiveBridge? _buadiveBridge;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -57,7 +57,7 @@ public partial class App : Application
         Loc.Init(langArg >= 0 && langArg + 1 < e.Args.Length ? e.Args[langArg + 1] : settings.Language);
         Theme.Apply(settings.DarkTheme, settings.IslandColor, settings.GlassOpacity, settings.AccentColor);
 
-        var window = new MainWindow(e.Args);
+        _buadiveBridge = new BuadiveBridge();`r`n        _buadiveBridge.EventReceived += evt => Log.Write($"Buadive event: {evt.Type} {evt.Title}");`r`n        _buadiveBridge.Start();`r`n`r`n        var window = new MainWindow(e.Args);
         MainWindow = window;
         window.Closed += (_, _) => Shutdown();
         window.Show();
@@ -116,3 +116,4 @@ public partial class App : Application
         base.OnExit(e);
     }
 }
+
