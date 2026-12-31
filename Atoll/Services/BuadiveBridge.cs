@@ -1,3 +1,4 @@
+using System.IO;
 using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
@@ -34,3 +35,4 @@ public sealed class BuadiveBridge : IAsyncDisposable
     public async ValueTask DisposeAsync() { _stop.Cancel(); if (_loop is not null) try { await _loop; } catch { } _stop.Dispose(); }
 }
 public sealed record BuadiveEvent(string Type, string? Title = null, string? Message = null, string? RequestId = null, string? Payload = null);
+
