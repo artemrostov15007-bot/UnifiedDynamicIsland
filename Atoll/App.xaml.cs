@@ -7,6 +7,7 @@ public partial class App : Application
 {
     private Mutex? _mutex;
     private BuadiveBridge? _buadiveBridge;
+    public static BuadiveBridge? Buadive => (Current as App)?._buadiveBridge;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -121,5 +122,6 @@ public partial class App : Application
         base.OnExit(e);
     }
 }
+
 
 
