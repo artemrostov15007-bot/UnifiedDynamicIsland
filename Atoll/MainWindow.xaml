@@ -138,6 +138,9 @@
               </StackPanel.RenderTransform>
               <!-- the character: drawn and animated in code, see Views/CharacterView.cs -->
               <v:CharacterView x:Name="Character"/>
+              <Border x:Name="CodexBadge" Background="#263A78" CornerRadius="8" Padding="5,2" Margin="4,0,0,0" VerticalAlignment="Center" ToolTip="Codex assistant">
+                <TextBlock Text="CODEX" FontSize="8" FontWeight="Bold" Foreground="#DCE7FF"/>
+              </Border>
             </StackPanel>
             <Border x:Name="MiniArt" Width="22" Height="22" CornerRadius="7" Margin="6,0,0,0" Background="{DynamicResource ChipBg}"
                     Visibility="Collapsed"/>
@@ -191,7 +194,7 @@
           </StackPanel>
         </Grid>
 
-        <!-- ================= CLAUDE CODE ================= -->
+        <!-- ================= CODEX + BUADIVE ================= -->
         <Grid x:Name="ClaudeView" Width="512" Margin="16,14,16,16" VerticalAlignment="Top"
               Visibility="Collapsed" Opacity="0">
           <StackPanel>
@@ -1370,7 +1373,7 @@
                   <StackPanel>
                     <DockPanel>
                       <TextBlock Text="✳" FontSize="16" Foreground="{DynamicResource ClaudeOrange}" VerticalAlignment="Center"/>
-                      <TextBlock Style="{StaticResource Caption}" Text="CLAUDE CODE" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                      <TextBlock Style="{StaticResource Caption}" Text="CODEX + BUADIVE" VerticalAlignment="Center" Margin="8,0,0,0"/>
                       <Button x:Name="ClaudeHooksButton" Style="{StaticResource Pill}" DockPanel.Dock="Right"
                               Content="Подключить" Click="ClaudeHooks_Click"/>
                       <Button x:Name="ClaudeCheckButton" Style="{StaticResource GhostPill}" DockPanel.Dock="Right" Margin="0,0,6,0" Padding="12,6"
@@ -1414,3 +1417,4 @@
     </Border>
   </Grid>
 </Window>
+
