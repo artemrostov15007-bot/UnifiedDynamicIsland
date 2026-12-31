@@ -137,7 +137,7 @@
                 </TransformGroup>
               </StackPanel.RenderTransform>
               <!-- the character: drawn and animated in code, see Views/CharacterView.cs -->
-              <v:CharacterView x:Name="Character"/>
+              <v:CharacterView x:Name="Character" Kind="clawd"/>
               <Border x:Name="CodexBadge" Background="#263A78" CornerRadius="8" Padding="5,2" Margin="4,0,0,0" VerticalAlignment="Center" ToolTip="Codex assistant">
                 <TextBlock Text="CODEX" FontSize="8" FontWeight="Bold" Foreground="#DCE7FF"/>
               </Border>
@@ -1417,4 +1417,5 @@
     </Border>
   </Grid>
 </Window>
+
 
